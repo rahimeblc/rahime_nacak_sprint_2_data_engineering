@@ -1,0 +1,5 @@
+# Path A schedule — 1st of every month 06:15 (VM timezone set to America/Toronto:
+#   sudo timedatectl set-timezone America/Toronto). Processes the previous month; log appended.
+15 6 1 * * cd $HOME/mobilite && .venv/bin/python -m src.run_pipeline --season $(date -d "last month" +\%Y) --month $(date -d "last month" +\%m) >> data/logs/cron.log 2>&1; echo "$(date -Is) exit=$?" >> data/logs/cron.log
+# Demo schedule for the evidence (every 10 minutes, remove afterwards):
+# */10 * * * * cd $HOME/mobilite && .venv/bin/python -m src.run_pipeline --season 2024 --month 6 --skip-weather >> data/logs/cron.log 2>&1; echo "$(date -Is) exit=$?" >> data/logs/cron.log
